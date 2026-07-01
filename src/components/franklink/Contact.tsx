@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 
-const FORM_ACCESS_KEY = 'a25d4c23-5317-4cc7-8012-8579ca534278';
+const FORM_ACCESS_KEY = '3374c956-35c5-47cc-9c6e-91567c3c02d0';
 const FORM_URL = 'https://api.web3forms.com/submit';
 
 interface FormState {
