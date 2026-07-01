@@ -1,292 +1,227 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useState, type FormEvent } from 'react';
 
-const contactDetails = [
-  { icon: '📍', label: 'Address', value: 'C-1012A, Station Plaza, Station Road, Bhandup West, Mumbai — 400 078' },
-  { icon: '📞', label: 'Phone', value: '+91 9967553507' },
-  { icon: '☎️', label: 'Tel / Fax', value: '022 25669551' },
-  { icon: '✉️', label: 'Email', value: 'info@franklinklogistics.com' },
-  { icon: '🕐', label: 'Working Hours', value: 'Monday – Saturday: 9:00 AM – 6:00 PM' },
-];
+const FORM_ACCESS_KEY = 'a25d4c23-5317-4cc7-8012-8579ca534278';
+const FORM_URL = 'https://api.web3forms.com/submit';
 
-const shipmentTypes = [
-  'Air Import',
-  'Air Export',
-  'Sea Import',
-  'Sea Export',
-  'Customs Clearance Only',
-];
+interface FormState {
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  message: string;
+}
 
 export default function Contact() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [formState, setFormState] = useState({
-    Name: '',
-    Company: '',
-    Phone: '',
-    Email: '',
-    'Shipment Type': 'Air Import',
-    Route: '',
-    'Cargo Description': '',
+  const [form, setForm] = useState<FormState>({
+    name: '',
+    email: '',
+    phone: '',
+    service: '',
+    message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
-  const [focusedField, setFocusedField] = useState<string | null>(null);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormState({ ...formState, [e.target.name]: e.target.value });
+  const handleChange = (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setStatus('sending');
+
     try {
-      await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch(FORM_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_key: 'a25d4c23-5317-4cc7-8012-8579ca534278',
-          subject: 'New Website Enquiry',
-          from_name: 'Frank Link Logistics Website',
-          ...formState,
-        }),
+        body: JSON.stringify({ access_key: FORM_ACCESS_KEY, ...form }),
       });
-      setSubmitted(true);
+      if (res.ok) {
+        setStatus('sent');
+        setForm({ name: '', email: '', phone: '', service: '', message: '' });
+      } else {
+        setStatus('error');
+      }
     } catch {
-      setSubmitted(true);
+      setStatus('error');
     }
   };
 
   return (
-    <section id="contact" className="relative py-28 lg:py-36 overflow-hidden">
-      <div className="absolute inset-0 bg-navy" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
-
-      {/* ── Port/dock background illustration ── */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <svg width="100%" height="100%" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" className="absolute bottom-0 left-0 opacity-[0.03]">
-          {/* Water */}
-          <rect x="0" y="500" width="1400" height="300" fill="#1a3a5c" />
-          {/* Dock/pier */}
-          <rect x="0" y="480" width="1400" height="30" fill="#d4a24e" rx="2" />
-          {/* Dock pillars */}
-          <rect x="100" y="480" width="15" height="60" fill="#d4a24e" />
-          <rect x="350" y="480" width="15" height="60" fill="#d4a24e" />
-          <rect x="600" y="480" width="15" height="60" fill="#d4a24e" />
-          <rect x="850" y="480" width="15" height="60" fill="#d4a24e" />
-          <rect x="1100" y="480" width="15" height="60" fill="#d4a24e" />
-          <rect x="1300" y="480" width="15" height="60" fill="#d4a24e" />
-          {/* Ship at dock */}
-          <rect x="400" y="430" width="300" height="55" rx="4" fill="#d4a24e" opacity="0.5" />
-          <rect x="420" y="410" width="60" height="25" rx="2" fill="#d4a24e" opacity="0.4" />
-          <rect x="500" y="400" width="8" height="35" fill="#d4a24e" opacity="0.4" />
-          {/* Containers on dock */}
-          <rect x="50" y="445" width="40" height="35" rx="2" fill="#c0392b" opacity="0.3" />
-          <rect x="95" y="445" width="40" height="35" rx="2" fill="#2980b9" opacity="0.3" />
-          <rect x="140" y="445" width="40" height="35" rx="2" fill="#27ae60" opacity="0.3" />
-          <rect x="50" y="410" width="40" height="35" rx="2" fill="#d4a24e" opacity="0.3" />
-          <rect x="95" y="410" width="40" height="35" rx="2" fill="#8e44ad" opacity="0.3" />
-          {/* Stacked containers right side */}
-          <rect x="800" y="445" width="40" height="35" rx="2" fill="#2980b9" opacity="0.3" />
-          <rect x="845" y="445" width="40" height="35" rx="2" fill="#d4a24e" opacity="0.3" />
-          <rect x="890" y="445" width="40" height="35" rx="2" fill="#c0392b" opacity="0.3" />
-          <rect x="820" y="410" width="40" height="35" rx="2" fill="#27ae60" opacity="0.3" />
-          <rect x="865" y="410" width="40" height="35" rx="2" fill="#2980b9" opacity="0.3" />
-          {/* Forklift */}
-          <rect x="250" y="455" width="30" height="20" rx="2" fill="#d4a24e" opacity="0.4" />
-          <rect x="280" y="450" width="3" height="30" fill="#d4a24e" opacity="0.4" />
-          <rect x="283" y="445" width="15" height="3" fill="#d4a24e" opacity="0.4" />
-        </svg>
-      </div>
-
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-gold/[0.03] blur-[120px] z-0" />
-
-      <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-5">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase block mb-4">
-            Get In Touch
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5">
-            Request a
-            <span className="block text-gradient-gold">Quote</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2"
-          >
-            <p className="text-text-muted leading-relaxed mb-8">
-              Tell us about your shipment and our team will get back to you within
-              24 hours with the best available rates.
+    <section id="contact" className="relative py-28 md:py-40 border-t border-[rgba(245,240,232,0.06)] noise-bg">
+      <div className="relative z-[3] max-w-[1400px] mx-auto px-5 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12">
+          {/* Left — contact info */}
+          <div className="lg:col-span-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint mb-8">
+              Get in touch
             </p>
-            <div className="space-y-5">
-              {contactDetails.map((d, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex gap-4 group"
-                >
-                  <div className="w-11 h-11 min-w-11 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-base group-hover:bg-gold/15 transition-colors duration-300">
-                    {d.icon}
-                  </div>
-                  <div>
-                    <h5 className="text-gold text-xs font-semibold uppercase tracking-wider mb-1">
-                      {d.label}
-                    </h5>
-                    <p className="text-text-muted text-sm leading-relaxed">
-                      {d.value}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+            <h2 className="text-[28px] sm:text-[34px] md:text-[40px] font-bold leading-[1.1] tracking-[-0.02em] text-ink mb-10">
+              Let&apos;s move
+              <br />
+              your cargo.
+            </h2>
 
-          {/* Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-3"
-          >
-            {submitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="rounded-3xl bg-gradient-to-br from-gold/10 to-navy-light border border-gold/20 p-12 text-center"
-              >
-                <div className="text-5xl mb-4">✅</div>
-                <h3 className="font-display text-2xl font-bold text-white mb-2">
-                  Enquiry Sent!
-                </h3>
-                <p className="text-text-muted">
-                  We&apos;ll get back to you within 24 hours with the best rates.
+            <div className="space-y-5 text-[14px]">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint block mb-1">Address</span>
+                <p className="text-ink-dim leading-relaxed">
+                  C-1012A, Station Plaza, Station Road,<br />
+                  Bhandup West, Mumbai — 400 078
                 </p>
-              </motion.div>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint block mb-1">Phone</span>
+                <a href="tel:+919967553507" className="text-ink-dim hover:text-ink transition-colors">
+                  +91 9967553507
+                </a>
+                <br />
+                <a href="tel:02225669551" className="text-ink-dim hover:text-ink transition-colors">
+                  022 25669551
+                </a>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint block mb-1">Email</span>
+                <a href="mailto:info@franklinklogistics.com" className="text-ink-dim hover:text-ink transition-colors">
+                  info@franklinklogistics.com
+                </a>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint block mb-1">Hours</span>
+                <p className="text-ink-dim">Mon — Sat, 9:00 AM — 6:00 PM IST</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right — form */}
+          <div className="lg:col-span-8">
+            {status === 'sent' ? (
+              <div className="flex items-center justify-center h-full min-h-[400px]">
+                <div className="text-center">
+                  <div className="w-10 h-10 rounded-full border border-accent flex items-center justify-center mx-auto mb-4">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-accent">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                  <p className="text-ink text-[18px] font-medium mb-2">Message received.</p>
+                  <p className="text-ink-dim text-[14px]">We&apos;ll get back to you within 24 hours.</p>
+                </div>
+              </div>
             ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="rounded-3xl bg-surface border border-white/[0.06] p-7 lg:p-10 space-y-5"
-              >
-                <div className="grid sm:grid-cols-2 gap-5">
-                  {[
-                    { name: 'Name', placeholder: 'Full name', type: 'text' },
-                    { name: 'Company', placeholder: 'Company name', type: 'text' },
-                    { name: 'Phone', placeholder: '+91 XXXXX XXXXX', type: 'tel' },
-                    { name: 'Email', placeholder: 'you@company.com', type: 'email' },
-                  ].map((field) => (
-                    <div key={field.name} className="relative">
-                      <label className="text-text-muted text-xs font-medium uppercase tracking-wider mb-2 block">
-                        {field.name}
-                      </label>
-                      <input
-                        type={field.type}
-                        name={field.name}
-                        placeholder={field.placeholder}
-                        required
-                        value={formState[field.name as keyof typeof formState]}
-                        onChange={handleChange}
-                        onFocus={() => setFocusedField(field.name)}
-                        onBlur={() => setFocusedField(null)}
-                        className={`w-full bg-white/[0.04] border rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-all duration-300 ${
-                          focusedField === field.name
-                            ? 'border-gold/50 shadow-[0_0_20px_rgba(212,162,78,0.08)]'
-                            : 'border-white/[0.08] hover:border-white/15'
-                        }`}
-                      />
-                    </div>
-                  ))}
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <UnderlineInput
+                    label="Name"
+                    type="text"
+                    value={form.name}
+                    onChange={handleChange('name')}
+                    required
+                  />
+                  <UnderlineInput
+                    label="Email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange('email')}
+                    required
+                  />
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="text-text-muted text-xs font-medium uppercase tracking-wider mb-2 block">
-                      Shipment Type
-                    </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <UnderlineInput
+                    label="Phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={handleChange('phone')}
+                  />
+                  <div className="relative">
                     <select
-                      name="Shipment Type"
-                      value={formState['Shipment Type']}
-                      onChange={handleChange}
-                      onFocus={() => setFocusedField('Shipment Type')}
-                      onBlur={() => setFocusedField(null)}
-                      className={`w-full bg-white/[0.04] border rounded-xl px-4 py-3 text-white text-sm outline-none transition-all duration-300 appearance-none cursor-pointer ${
-                        focusedField === 'Shipment Type'
-                          ? 'border-gold/50 shadow-[0_0_20px_rgba(212,162,78,0.08)]'
-                          : 'border-white/[0.08] hover:border-white/15'
-                      }`}
-                      style={{ backgroundImage: 'none' }}
+                      value={form.service}
+                      onChange={handleChange('service')}
+                      className="w-full bg-transparent text-ink text-[14px] pt-5 pb-3 border-b border-[rgba(245,240,232,0.12)] focus:border-accent focus:outline-none transition-colors appearance-none cursor-pointer"
                     >
-                      {shipmentTypes.map((t) => (
-                        <option key={t} value={t} className="bg-navy text-white">
-                          {t}
-                        </option>
-                      ))}
+                      <option value="" className="bg-surface text-ink">Select a service</option>
+                      <option value="transportation" className="bg-surface text-ink">Transportation (Road)</option>
+                      <option value="clearing-forwarding" className="bg-surface text-ink">Clearing & Forwarding</option>
+                      <option value="customs" className="bg-surface text-ink">Custom Clearing Agent</option>
+                      <option value="sea-freight" className="bg-surface text-ink">Sea Freight Forwarding</option>
+                      <option value="air-freight" className="bg-surface text-ink">Air Freight Forwarding</option>
+                      <option value="warehousing" className="bg-surface text-ink">Warehousing / Dock Stuffing</option>
+                      <option value="insurance" className="bg-surface text-ink">Marine Insurance</option>
+                      <option value="door-to-door" className="bg-surface text-ink">Door to Door Services</option>
+                      <option value="other" className="bg-surface text-ink">Other</option>
                     </select>
-                  </div>
-                  <div>
-                    <label className="text-text-muted text-xs font-medium uppercase tracking-wider mb-2 block">
-                      Origin / Destination
-                    </label>
-                    <input
-                      type="text"
-                      name="Route"
-                      placeholder="e.g. Mumbai to Hamburg"
-                      value={formState.Route}
-                      onChange={handleChange}
-                      onFocus={() => setFocusedField('Route')}
-                      onBlur={() => setFocusedField(null)}
-                      className={`w-full bg-white/[0.04] border rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-all duration-300 ${
-                        focusedField === 'Route'
-                          ? 'border-gold/50 shadow-[0_0_20px_rgba(212,162,78,0.08)]'
-                          : 'border-white/[0.08] hover:border-white/15'
-                      }`}
-                    />
+                    <span className="absolute top-0 left-0 font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint">
+                      Service
+                    </span>
+                    {/* Dropdown arrow */}
+                    <svg className="absolute right-0 top-1/2 -translate-y-1/2 text-ink-faint pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-text-muted text-xs font-medium uppercase tracking-wider mb-2 block">
-                    Cargo Description
-                  </label>
                   <textarea
-                    name="Cargo Description"
-                    placeholder="Describe your cargo, weight, dimensions..."
+                    value={form.message}
+                    onChange={handleChange('message')}
+                    placeholder="Tell us about your shipment..."
                     rows={4}
-                    value={formState['Cargo Description']}
-                    onChange={handleChange}
-                    onFocus={() => setFocusedField('Cargo Description')}
-                    onBlur={() => setFocusedField(null)}
-                    className={`w-full bg-white/[0.04] border rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-all duration-300 resize-none ${
-                      focusedField === 'Cargo Description'
-                        ? 'border-gold/50 shadow-[0_0_20px_rgba(212,162,78,0.08)]'
-                        : 'border-white/[0.08] hover:border-white/15'
-                    }`}
+                    className="w-full bg-transparent text-ink text-[14px] pt-5 pb-3 border-b border-[rgba(245,240,232,0.12)] focus:border-accent focus:outline-none transition-colors resize-none placeholder:text-ink-faint/50"
                   />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint">
+                    Message
+                  </span>
                 </div>
+
+                {status === 'error' && (
+                  <p className="text-red text-[13px]">
+                    Something went wrong. Please try again or email us directly.
+                  </p>
+                )}
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-gradient-to-r from-gold to-gold-light text-navy font-bold text-sm rounded-2xl hover:shadow-xl hover:shadow-gold/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+                  disabled={status === 'sending'}
+                  className="w-full sm:w-auto px-10 py-3.5 bg-accent text-background text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-accent-dim transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Send Enquiry →
+                  {status === 'sending' ? 'Sending...' : 'Send Enquiry'}
                 </button>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function UnderlineInput({
+  label,
+  type,
+  value,
+  onChange,
+  required = false,
+}: {
+  label: string;
+  type: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  required?: boolean;
+}) {
+  return (
+    <div className="relative">
+      <input
+        type={type}
+        value={value}
+        onChange={onChange}
+        required={required}
+        className="w-full bg-transparent text-ink text-[14px] pt-5 pb-3 border-b border-[rgba(245,240,232,0.12)] focus:border-accent focus:outline-none transition-colors placeholder:text-ink-faint/50"
+        placeholder=" "
+      />
+      <span className="absolute top-0 left-0 font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint pointer-events-none">
+        {label}
+      </span>
+    </div>
   );
 }

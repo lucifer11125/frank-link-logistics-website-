@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 
-const navLinks = [
+const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Clients', href: '#clients' },
@@ -15,115 +16,131 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'glass-strong shadow-lg shadow-black/20 py-3'
-            : 'bg-transparent py-5'
-        }`}
+      {/* Thin top bar */}
+      <div
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-8 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint transition-colors duration-300"
+        style={{ backgroundColor: scrolled ? '#0e0d0b' : 'transparent' }}
       >
-        <div className="max-w-7xl mx-auto px-5 flex items-center justify-between">
+        <a href="tel:+919967553507">+91 9967553507</a>
+        <a href="mailto:info@franklinklogistics.com">info@franklinklogistics.com</a>
+      </div>
+
+      {/* Main nav */}
+      <nav
+        className="fixed top-[30px] left-0 right-0 z-50 transition-all duration-300"
+        style={{
+          backgroundColor: scrolled ? '#0e0d0b' : 'transparent',
+          borderBottom: scrolled ? '1px solid rgba(245, 240, 232, 0.08)' : '1px solid transparent',
+        }}
+      >
+        <div className="max-w-[1400px] mx-auto flex items-center justify-between px-5 md:px-8 py-4">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center font-display font-bold text-navy text-lg shadow-lg shadow-gold/20 group-hover:shadow-gold/40 transition-shadow duration-300 group-hover:scale-105 transition-transform">
-              FL
-            </div>
-            <div className="hidden sm:block">
-              <div className="text-white font-semibold text-sm leading-tight tracking-wide">
-                Frank Link Logistics
-              </div>
-              <div className="text-text-muted text-[11px] tracking-wider uppercase">
-                Global Freight Solutions
-              </div>
-            </div>
+          <a href="#" className="text-ink font-bold text-[15px] md:text-[17px] tracking-[0.15em] uppercase select-none">
+            Frank Link
           </a>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+          {/* Desktop links */}
+          <div className="hidden md:flex items-center gap-10">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-sm text-text-muted hover:text-white transition-colors duration-300 relative group"
+                className="text-ink-dim text-[13px] tracking-wide hover:text-ink transition-colors duration-200"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-gold to-gold-light group-hover:w-6 transition-all duration-300 rounded-full" />
               </a>
             ))}
-            <a
-              href="#contact"
-              className="ml-3 px-5 py-2.5 bg-gradient-to-r from-gold to-gold-light text-navy font-semibold text-sm rounded-xl hover:shadow-lg hover:shadow-gold/25 transition-all duration-300 hover:scale-105"
-            >
-              Get a Quote
-            </a>
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden flex flex-col gap-1.5 p-2"
-            aria-label="Toggle menu"
+          {/* Desktop CTA */}
+          <a
+            href="#contact"
+            className="hidden md:inline-flex items-center px-5 py-2 text-[12px] uppercase tracking-[0.12em] text-ink border border-[rgba(245,240,232,0.2)] hover:border-ink hover:bg-ink hover:text-background transition-all duration-200"
           >
-            <motion.span
-              animate={mobileOpen ? { rotate: 45, y: 7.5 } : { rotate: 0, y: 0 }}
-              className="block w-6 h-0.5 bg-white rounded-full"
-            />
-            <motion.span
-              animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-              className="block w-6 h-0.5 bg-white rounded-full"
-            />
-            <motion.span
-              animate={mobileOpen ? { rotate: -45, y: -7.5 } : { rotate: 0, y: 0 }}
-              className="block w-6 h-0.5 bg-white rounded-full"
-            />
+            Get a Quote
+          </a>
+
+          {/* Mobile hamburger */}
+          <button
+            onClick={() => setMobileOpen(true)}
+            className="md:hidden text-ink p-1"
+            aria-label="Open menu"
+          >
+            <Menu size={22} strokeWidth={1.5} />
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile fullscreen overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 pt-24 bg-navy/98 backdrop-blur-xl md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="fixed inset-0 z-[100] bg-background flex flex-col"
           >
-            <div className="flex flex-col items-center gap-6 pt-10">
-              {navLinks.map((link, i) => (
+            {/* Close button */}
+            <div className="flex justify-end p-5">
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="text-ink p-1"
+                aria-label="Close menu"
+              >
+                <X size={24} strokeWidth={1.5} />
+              </button>
+            </div>
+
+            {/* Large nav links */}
+            <div className="flex-1 flex flex-col justify-center px-8 gap-2">
+              {NAV_LINKS.map((link, i) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
                   onClick={() => setMobileOpen(false)}
-                  className="text-2xl font-display text-white/80 hover:text-gold transition-colors"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.35, delay: i * 0.06, ease: 'easeOut' }}
+                  className="text-ink text-[40px] font-bold tracking-tight leading-tight py-2 border-b border-[rgba(245,240,232,0.06)]"
                 >
                   {link.label}
                 </motion.a>
               ))}
               <motion.a
                 href="#contact"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
                 onClick={() => setMobileOpen(false)}
-                className="mt-4 px-8 py-3 bg-gradient-to-r from-gold to-gold-light text-navy font-bold text-lg rounded-2xl"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.35, delay: NAV_LINKS.length * 0.06, ease: 'easeOut' }}
+                className="inline-block mt-6 px-6 py-3 text-[13px] uppercase tracking-[0.12em] text-ink border border-[rgba(245,240,232,0.2)] w-fit"
               >
                 Get a Quote
               </motion.a>
+            </div>
+
+            {/* Bottom contact info */}
+            <div className="px-8 pb-8 font-mono text-[11px] text-ink-faint uppercase tracking-[0.15em] space-y-1">
+              <p>+91 9967553507</p>
+              <p>info@franklinklogistics.com</p>
             </div>
           </motion.div>
         )}
