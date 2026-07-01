@@ -28,15 +28,44 @@ const features = [
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
     <section id="about" className="relative py-28 lg:py-36 overflow-hidden">
       <div className="absolute inset-0 bg-navy" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
 
-      {/* Subtle background glow */}
-      <div className="absolute top-1/2 -translate-y-1/2 right-[-200px] w-[500px] h-[500px] rounded-full bg-gold/[0.03] blur-[120px]" />
+      {/* ── Logistics background: warehouse/port crane silhouette ── */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        {/* Right side: Port crane silhouette */}
+        <svg viewBox="0 0 400 600" className="absolute right-0 top-0 h-full w-auto opacity-[0.03]" preserveAspectRatio="xMidYMid slice">
+          {/* Crane base */}
+          <rect x="320" y="300" width="40" height="300" fill="#d4a24e" />
+          {/* Crane arm */}
+          <rect x="100" y="290" width="280" height="15" fill="#d4a24e" rx="3" />
+          {/* Crane cable */}
+          <line x1="150" y1="305" x2="150" y2="420" stroke="#d4a24e" strokeWidth="2" />
+          {/* Crane hook */}
+          <circle cx="150" cy="425" r="10" fill="none" stroke="#d4a24e" strokeWidth="2" />
+          {/* Container on hook */}
+          <rect x="120" y="435" width="60" height="40" rx="2" fill="#d4a24e" opacity="0.5" />
+          {/* Crane support cables */}
+          <line x1="340" y1="295" x2="200" y2="180" stroke="#d4a24e" strokeWidth="1.5" />
+          <line x1="340" y1="295" x2="280" y2="180" stroke="#d4a24e" strokeWidth="1.5" />
+          <rect x="180" y="175" width="120" height="10" rx="2" fill="#d4a24e" />
+          {/* Warehouse building left */}
+          <rect x="20" y="400" width="200" height="200" fill="#d4a24e" opacity="0.3" rx="2" />
+          <rect x="40" y="420" width="40" height="30" rx="1" fill="#0a1628" opacity="0.3" />
+          <rect x="100" y="420" width="40" height="30" rx="1" fill="#0a1628" opacity="0.3" />
+          <rect x="160" y="420" width="40" height="30" rx="1" fill="#0a1628" opacity="0.3" />
+          {/* Warehouse door */}
+          <rect x="80" y="520" width="80" height="80" rx="2" fill="#0a1628" opacity="0.3" />
+          {/* Second warehouse */}
+          <rect x="250" y="450" width="120" height="150" fill="#d4a24e" opacity="0.2" rx="2" />
+        </svg>
+
+        {/* Subtle glow */}
+        <div className="absolute top-1/2 -translate-y-1/2 right-[-200px] w-[500px] h-[500px] rounded-full bg-gold/[0.03] blur-[120px]" />
+      </div>
 
       <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-5">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
@@ -117,7 +146,7 @@ export default function About() {
                   Frank Link Logistics
                 </h3>
                 <p className="text-text-muted text-sm leading-relaxed mb-6">
-                  C-1012A, Station Plaza, 1st Floor,
+                  C-1012A, Station Plaza, Station Road,
                   <br />
                   Bhandup West, Mumbai — 400 078
                   <br />
@@ -127,11 +156,15 @@ export default function About() {
                 <div className="space-y-3 mb-8">
                   <div className="flex items-center gap-3 text-text-muted text-sm">
                     <span className="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center text-sm">📞</span>
-                    <span>+91 9967553458</span>
+                    <span>+91 9967553507</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-text-muted text-sm">
+                    <span className="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center text-sm">☎️</span>
+                    <span>Tel / Fax: 022 25669551</span>
                   </div>
                   <div className="flex items-center gap-3 text-text-muted text-sm">
                     <span className="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center text-sm">✉️</span>
-                    <span>sunilglobal.in@gmail.com</span>
+                    <span>info@franklinklogistics.com</span>
                   </div>
                 </div>
 

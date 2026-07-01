@@ -4,9 +4,10 @@ import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const contactDetails = [
-  { icon: '📍', label: 'Address', value: 'C-1012A, Station Plaza, 1st Floor, Bhandup West, Mumbai — 400 078' },
-  { icon: '📞', label: 'Phone No.', value: '+91 9967553458' },
-  { icon: '✉️', label: 'Email', value: 'sunilglobal.in@gmail.com' },
+  { icon: '📍', label: 'Address', value: 'C-1012A, Station Plaza, Station Road, Bhandup West, Mumbai — 400 078' },
+  { icon: '📞', label: 'Phone', value: '+91 9967553507' },
+  { icon: '☎️', label: 'Tel / Fax', value: '022 25669551' },
+  { icon: '✉️', label: 'Email', value: 'info@franklinklogistics.com' },
   { icon: '🕐', label: 'Working Hours', value: 'Monday – Saturday: 9:00 AM – 6:00 PM' },
 ];
 
@@ -51,7 +52,6 @@ export default function Contact() {
       });
       setSubmitted(true);
     } catch {
-      // fallback: still show success
       setSubmitted(true);
     }
   };
@@ -60,7 +60,45 @@ export default function Contact() {
     <section id="contact" className="relative py-28 lg:py-36 overflow-hidden">
       <div className="absolute inset-0 bg-navy" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-gold/[0.03] blur-[120px]" />
+
+      {/* ── Port/dock background illustration ── */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <svg width="100%" height="100%" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" className="absolute bottom-0 left-0 opacity-[0.03]">
+          {/* Water */}
+          <rect x="0" y="500" width="1400" height="300" fill="#1a3a5c" />
+          {/* Dock/pier */}
+          <rect x="0" y="480" width="1400" height="30" fill="#d4a24e" rx="2" />
+          {/* Dock pillars */}
+          <rect x="100" y="480" width="15" height="60" fill="#d4a24e" />
+          <rect x="350" y="480" width="15" height="60" fill="#d4a24e" />
+          <rect x="600" y="480" width="15" height="60" fill="#d4a24e" />
+          <rect x="850" y="480" width="15" height="60" fill="#d4a24e" />
+          <rect x="1100" y="480" width="15" height="60" fill="#d4a24e" />
+          <rect x="1300" y="480" width="15" height="60" fill="#d4a24e" />
+          {/* Ship at dock */}
+          <rect x="400" y="430" width="300" height="55" rx="4" fill="#d4a24e" opacity="0.5" />
+          <rect x="420" y="410" width="60" height="25" rx="2" fill="#d4a24e" opacity="0.4" />
+          <rect x="500" y="400" width="8" height="35" fill="#d4a24e" opacity="0.4" />
+          {/* Containers on dock */}
+          <rect x="50" y="445" width="40" height="35" rx="2" fill="#c0392b" opacity="0.3" />
+          <rect x="95" y="445" width="40" height="35" rx="2" fill="#2980b9" opacity="0.3" />
+          <rect x="140" y="445" width="40" height="35" rx="2" fill="#27ae60" opacity="0.3" />
+          <rect x="50" y="410" width="40" height="35" rx="2" fill="#d4a24e" opacity="0.3" />
+          <rect x="95" y="410" width="40" height="35" rx="2" fill="#8e44ad" opacity="0.3" />
+          {/* Stacked containers right side */}
+          <rect x="800" y="445" width="40" height="35" rx="2" fill="#2980b9" opacity="0.3" />
+          <rect x="845" y="445" width="40" height="35" rx="2" fill="#d4a24e" opacity="0.3" />
+          <rect x="890" y="445" width="40" height="35" rx="2" fill="#c0392b" opacity="0.3" />
+          <rect x="820" y="410" width="40" height="35" rx="2" fill="#27ae60" opacity="0.3" />
+          <rect x="865" y="410" width="40" height="35" rx="2" fill="#2980b9" opacity="0.3" />
+          {/* Forklift */}
+          <rect x="250" y="455" width="30" height="20" rx="2" fill="#d4a24e" opacity="0.4" />
+          <rect x="280" y="450" width="3" height="30" fill="#d4a24e" opacity="0.4" />
+          <rect x="283" y="445" width="15" height="3" fill="#d4a24e" opacity="0.4" />
+        </svg>
+      </div>
+
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-gold/[0.03] blur-[120px] z-0" />
 
       <div ref={ref} className="relative z-10 max-w-7xl mx-auto px-5">
         <motion.div
