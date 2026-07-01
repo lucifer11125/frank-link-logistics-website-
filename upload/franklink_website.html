@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frank Link Logistics | Global Freight & Customs Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #122040;
+    --navy-light: #1e3a6e;
+    --gold: #c8973a;
+    --gold-light: #e8b85a;
+    --white: #ffffff;
+    --off-white: #f4f6fa;
+    --text-muted: #8a9ab5;
+    --border: rgba(255,255,255,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--navy);
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,151,58,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(30,58,110,0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,151,58,0.15);
+    border: 1px solid rgba(200,151,58,0.3);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    max-width: 480px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* hero visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .globe-container {
+    width: 360px;
+    height: 360px;
+    position: relative;
+  }
+
+  .globe-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(200,151,58,0.2);
+    animation: rotate 20s linear infinite;
+  }
+
+  .globe-ring:nth-child(2) {
+    inset: 20px;
+    border-color: rgba(200,151,58,0.15);
+    animation-duration: 15s;
+    animation-direction: reverse;
+  }
+
+  .globe-ring:nth-child(3) {
+    inset: 50px;
+    border-color: rgba(200,151,58,0.1);
+    animation-duration: 25s;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .globe-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .globe-icon {
+    width: 180px;
+    height: 180px;
+    background: var(--navy-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(200,151,58,0.3);
+    font-size: 5rem;
+  }
+
+  .route-dot {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .route-dot:nth-child(1) { top: 15%; left: 20%; animation: pulse 2s infinite; }
+  .route-dot:nth-child(2) { top: 40%; right: 10%; animation: pulse 2s 0.5s infinite; }
+  .route-dot:nth-child(3) { bottom: 20%; left: 30%; animation: pulse 2s 1s infinite; }
+  .route-dot:nth-child(4) { top: 60%; left: 55%; animation: pulse 2s 1.5s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 5%; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--navy-mid); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s, background 0.3s, transform 0.2s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    border-color: rgba(200,151,58,0.4);
+    background: rgba(200,151,58,0.05);
+    transform: translateY(-4px);
+  }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(200,151,58,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--white);
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-feature {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .about-feature-icon {
+    width: 40px; height: 40px;
+    min-width: 40px;
+    background: rgba(200,151,58,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .about-feature h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .about-feature p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .about-card {
+    background: var(--navy-light);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(200,151,58,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: 'FL';
+    position: absolute;
+    bottom: -20px; right: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 700;
+    color: rgba(200,151,58,0.06);
+    pointer-events: none;
+  }
+
+  .gstin-badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .gstin-badge strong { color: var(--gold); font-size: 0.9rem; display: block; }
+
+  /* ── CLIENTS ── */
+  #clients { background: var(--navy-mid); }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .client-pill {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .client-pill:hover {
+    border-color: rgba(200,151,58,0.3);
+    background: rgba(200,151,58,0.04);
+  }
+
+  .client-dot {
+    width: 8px; height: 8px;
+    min-width: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .client-pill span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+  }
+
+  .contact-detail-icon {
+    width: 38px; height: 38px;
+    min-width: 38px;
+    background: rgba(200,151,58,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+
+  .contact-detail h5 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-detail p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(200,151,58,0.5);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-group select option { background: var(--navy); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 0.9rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060f1e;
+    padding: 3rem 5%;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .gstin-bar {
+    width: 100%;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(138,154,181,0.5);
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">FL</div>
+    <div class="logo-text">
+      Frank Link Logistics
+      <span class="logo-sub">Global Freight Solutions</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">Mumbai-Based Global Freight Forwarder</div>
+      <h1>Moving Your Cargo<span>Across the World.</span></h1>
+      <p class="hero-desc">
+        Frank Link Logistics is a Mumbai-based CHA and freight forwarder specialising in air & sea import/export, customs clearance, and end-to-end cargo management across global routes.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get a Free Quote</a>
+        <a href="#services" class="btn-secondary">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Shipments Handled</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">Air & Sea</div>
+          <div class="stat-label">Import & Export</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">Pan India</div>
+          <div class="stat-label">Coverage</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="globe-container">
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <div class="route-dot"></div>
+        <div class="route-dot"></div>
+        <div class="route-dot"></div>
+        <div class="route-dot"></div>
+        <div class="globe-center">
+          <div class="globe-icon">🌏</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-tag">What We Do</span>
+    <h2>Comprehensive Logistics Solutions</h2>
+    <p class="section-desc">From customs clearance to door-to-door delivery, we handle every aspect of your international freight needs.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✈️</div>
+        <h3>Air Import & Export</h3>
+        <p>Fast and reliable air freight solutions from all major Indian airports including Mumbai (Sahar Air Cargo), with seamless customs clearance and delivery.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚢</div>
+        <h3>Sea Import & Export</h3>
+        <p>Full container load (FCL) and less than container load (LCL) sea freight services via JNPT, NHAVA Sheva, and other major Indian ports.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Customs Clearance (CHA)</h3>
+        <p>Licensed Custom House Agent services. We handle all documentation, duty payments, and regulatory compliance for smooth customs clearance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Cargo Handling & Packing</h3>
+        <p>Professional packing, palletisation, loading/unloading, and cargo handling services. Specialised in heavy and sensitive cargo.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗺️</div>
+        <h3>Freight Commission & Forwarding</h3>
+        <p>We negotiate best freight rates on your behalf with airlines and shipping lines, acting as your trusted freight commission agent.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📑</div>
+        <h3>Documentation & Compliance</h3>
+        <p>Bill of Lading, Airway Bill, SB filing, invoice verification, and all export-import documentation handled end-to-end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <span class="section-tag">About Us</span>
+        <h2>Trusted Freight Partner Since Day One</h2>
+        <p class="section-desc">Based in Bhandup West, Mumbai, Frank Link Logistics has built its reputation on reliability, speed, and transparency in international freight forwarding.</p>
+
+        <div class="about-feature">
+          <div class="about-feature-icon">🏆</div>
+          <div>
+            <h4>Licensed & Compliant</h4>
+            <p>Fully GST registered and compliant with all DGFT, CBIC, and customs regulations. Authorised CHA for Mumbai customs.</p>
+          </div>
+        </div>
+
+        <div class="about-feature">
+          <div class="about-feature-icon">💼</div>
+          <div>
+            <h4>Diverse Industry Experience</h4>
+            <p>Experience across electronics, chemicals, marine products, textiles, industrial equipment and more.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-card">
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:0.5rem;">Frank Link Logistics</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.7;">C-1012A, Station Plaza, 1st Floor,<br>Bhandup West, Mumbai — 400 078<br>Maharashtra, India</p>
+
+          <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.7rem;">
+            <div style="display:flex; gap:8px; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+              📞 <span>+91 9967553458</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+              ✉️ <span>sunilglobal.in@gmail.com</span>
+            </div>
+
+          </div>
+
+          <div class="gstin-badge">
+            <strong>GSTIN: 27AADFF7532P1ZY</strong>
+            PAN: AADFF7532P &nbsp;|&nbsp; State: Maharashtra (27)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-inner">
+    <span class="section-tag">Who We Serve</span>
+    <h2>Trusted by Leading Companies</h2>
+    <p class="section-desc">We are proud to serve a diverse range of exporters, importers, and manufacturers across India.</p>
+
+    <div class="clients-grid">
+      <div class="client-pill"><div class="client-dot"></div><span>Pulsotronic India Technology LLP</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Lifeline Technologies</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Nichem Solutions</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Roto Leaner Technology Pvt Ltd</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Broad Bizz</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Sal S Marine Products</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>EMU Lines Pvt Ltd</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Total Transport Systems Ltd</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Virya Logistics Technologies</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>HEM Clearing Agency</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>Champs Corporation</span></div>
+      <div class="client-pill"><div class="client-dot"></div><span>& Many More...</span></div>
+    </div>
+
+    <div style="margin-top:3rem; padding:2rem; background:rgba(200,151,58,0.08); border:1px solid rgba(200,151,58,0.2); border-radius:16px; text-align:center;">
+      <p style="font-size:1rem; color:var(--text-muted);">Handling exports to <strong style="color:var(--white);">Germany, China, USA, Colombo, Hamburg, Mersin</strong> and more destinations worldwide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <span class="section-tag">Get In Touch</span>
+    <h2>Request a Quote</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.8; margin-bottom:2rem;">
+          Tell us about your shipment and our team will get back to you within 24 hours with the best available rates.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div>
+            <h5>Address</h5>
+            <p>C-1012A, Station Plaza, 1st Floor, Bhandup West, Mumbai — 400 078</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div>
+            <h5>Phone No.</h5>
+            <p>+91 9967553458</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div>
+            <h5>Email</h5>
+            <p>sunilglobal.in@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div>
+            <h5>Working Hours</h5>
+            <p>Monday – Saturday: 9:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- REQUIRED: Put your Web3Forms Access Key in the value below -->
+        <input type="hidden" name="access_key" value="a25d4c23-5317-4cc7-8012-8579ca534278">
+        <input type="hidden" name="subject" value="New Website Enquiry">
+        <input type="hidden" name="from_name" value="Frank Link Logistics Website">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="Name" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" name="Company" placeholder="Company name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="Phone" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="Email" placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Shipment Type</label>
+            <select name="Shipment Type">
+              <option>Air Import</option>
+              <option>Air Export</option>
+              <option>Sea Import</option>
+              <option>Sea Export</option>
+              <option>Customs Clearance Only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Origin / Destination</label>
+            <input type="text" name="Route" placeholder="e.g. Mumbai to Hamburg">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Cargo Description</label>
+          <textarea name="Cargo Description" placeholder="Describe your cargo, weight, dimensions..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo">
+        <div class="logo-icon">FL</div>
+        <div class="logo-text">
+          Frank Link Logistics
+          <span class="logo-sub">Global Freight Solutions</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2026 Frank Link Logistics. All rights reserved.</p>
+  </div>
+  <div class="gstin-bar">
+    GSTIN: 27AADFF7532P1ZY &nbsp;|&nbsp; PAN: AADFF7532P &nbsp;|&nbsp; CIN No: Mumbai Jurisdiction &nbsp;|&nbsp; SAC Code: 996713
+  </div>
+</footer>
+
+</body>
+</html>
