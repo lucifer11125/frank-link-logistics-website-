@@ -34,7 +34,7 @@ export default function Navbar() {
     <>
       {/* Thin top bar */}
       <div
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-8 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint transition-colors duration-300"
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-8 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white transition-colors duration-300"
         style={{ backgroundColor: scrolled ? '#0e0d0b' : 'transparent' }}
       >
         <a href="tel:+919967553458">+91 9967553458</a>
