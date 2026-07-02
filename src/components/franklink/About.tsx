@@ -56,7 +56,7 @@ export default function About() {
               </p>
               <p className="text-ink-dim">
                 <span className="text-ink-faint font-mono text-[10px] uppercase tracking-[0.15em] block mb-1">Phone / Tel</span>
-                +91 9967553507 &middot; 022 25669551
+                +91 9967553458 &middot; 022 25669551
               </p>
               <p className="text-ink-dim">
                 <span className="text-ink-faint font-mono text-[10px] uppercase tracking-[0.15em] block mb-1">Email</span>

@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="max-w-[1400px] mx-auto px-5 md:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         {/* Logo */}
         <span className="text-ink font-bold text-[13px] tracking-[0.15em] uppercase select-none">
-          Frank Link
+          Frank Link Logistics
         </span>
 
         {/* Links */}

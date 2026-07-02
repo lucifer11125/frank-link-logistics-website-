@@ -73,8 +73,8 @@ export default function Contact() {
               </div>
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint block mb-1">Phone</span>
-                <a href="tel:+919967553507" className="text-ink-dim hover:text-ink transition-colors">
-                  +91 9967553507
+                <a href="tel:+919967553458" className="text-ink-dim hover:text-ink transition-colors">
+                  +91 9967553458
                 </a>
                 <br />
                 <a href="tel:02225669551" className="text-ink-dim hover:text-ink transition-colors">

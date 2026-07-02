@@ -37,7 +37,7 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-5 md:px-8 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint transition-colors duration-300"
         style={{ backgroundColor: scrolled ? '#0e0d0b' : 'transparent' }}
       >
-        <a href="tel:+919967553507">+91 9967553507</a>
+        <a href="tel:+919967553458">+91 9967553458</a>
         <a href="mailto:info@franklinklogistics.com">info@franklinklogistics.com</a>
       </div>
 
@@ -52,7 +52,7 @@ export default function Navbar() {
         <div className="max-w-[1400px] mx-auto flex items-center justify-between px-5 md:px-8 py-4">
           {/* Logo */}
           <a href="#" className="text-ink font-bold text-[15px] md:text-[17px] tracking-[0.15em] uppercase select-none">
-            Frank Link
+            Frank Link Logistics
           </a>
 
           {/* Desktop links */}
@@ -139,7 +139,7 @@ export default function Navbar() {
 
             {/* Bottom contact info */}
             <div className="px-8 pb-8 font-mono text-[11px] text-ink-faint uppercase tracking-[0.15em] space-y-1">
-              <p>+91 9967553507</p>
+              <p>+91 9967553458</p>
               <p>info@franklinklogistics.com</p>
             </div>
           </motion.div>
