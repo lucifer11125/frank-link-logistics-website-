@@ -3,17 +3,22 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Clients', href: '#clients' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -51,30 +56,34 @@ export default function Navbar() {
       >
         <div className="max-w-[1400px] mx-auto flex items-center justify-between px-5 md:px-8 py-4">
           {/* Logo */}
-          <a href="#" className="text-ink font-bold text-[15px] md:text-[17px] tracking-[0.15em] uppercase select-none">
+          <Link href="/" className="text-ink font-bold text-[15px] md:text-[17px] tracking-[0.15em] uppercase select-none">
             Frank Link Logistics
-          </a>
+          </Link>
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
-                className="text-ink-dim text-[13px] tracking-wide hover:text-ink transition-colors duration-200"
+                className={`text-[13px] tracking-wide transition-colors duration-200 ${
+                  pathname === link.href
+                    ? 'text-accent'
+                    : 'text-ink-dim hover:text-ink'
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
           {/* Desktop CTA */}
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="hidden md:inline-flex items-center px-5 py-2 text-[12px] uppercase tracking-[0.12em] text-ink border border-[rgba(245,240,232,0.2)] hover:border-ink hover:bg-ink hover:text-background transition-all duration-200"
           >
             Get a Quote
-          </a>
+          </Link>
 
           {/* Mobile hamburger */}
           <button
@@ -111,30 +120,38 @@ export default function Navbar() {
             {/* Large nav links */}
             <div className="flex-1 flex flex-col justify-center px-8 gap-2">
               {NAV_LINKS.map((link, i) => (
-                <motion.a
+                <motion.div
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.35, delay: i * 0.06, ease: 'easeOut' }}
-                  className="text-ink text-[40px] font-bold tracking-tight leading-tight py-2 border-b border-[rgba(245,240,232,0.06)]"
                 >
-                  {link.label}
-                </motion.a>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block text-[40px] font-bold tracking-tight leading-tight py-2 border-b border-[rgba(245,240,232,0.06)] ${
+                      pathname === link.href ? 'text-accent' : 'text-ink'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
               ))}
-              <motion.a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
+              <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.35, delay: NAV_LINKS.length * 0.06, ease: 'easeOut' }}
-                className="inline-block mt-6 px-6 py-3 text-[13px] uppercase tracking-[0.12em] text-ink border border-[rgba(245,240,232,0.2)] w-fit"
               >
-                Get a Quote
-              </motion.a>
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-block mt-6 px-6 py-3 text-[13px] uppercase tracking-[0.12em] text-ink border border-[rgba(245,240,232,0.2)] w-fit"
+                >
+                  Get a Quote
+                </Link>
+              </motion.div>
             </div>
 
             {/* Bottom contact info */}

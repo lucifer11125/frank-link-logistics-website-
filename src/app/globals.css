@@ -149,3 +149,36 @@
   0% { transform: translateX(-33.333%); }
   100% { transform: translateX(0); }
 }
+
+/* Blog content typography */
+.blog-content h2 {
+  color: #f5f0e8;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.blog-content h3 {
+  color: #f5f0e8;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.blog-content p {
+  color: #a09b90;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.blog-content strong {
+  color: #f5f0e8;
+}
+.blog-content ul {
+  margin-bottom: 1.5rem;
+}
+
+/* Line clamp for blog cards */
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
